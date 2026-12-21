@@ -52,6 +52,18 @@ jobs:
           version: 1.4.309.0
           cache: true
 
+      # The SDK action ships no SPIRV-Headers, which ggml's Vulkan build needs.
+      - name: Install SPIRV-Headers (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          src="$RUNNER_TEMP/spirv-headers-src"
+          prefix="$(cygpath -m "$RUNNER_TEMP/spirv-headers")"
+          git clone --depth 1 --branch vulkan-sdk-1.4.309.0 https://github.com/KhronosGroup/SPIRV-Headers.git "$src"
+          cmake -S "$src" -B "$src/build" -DSPIRV_HEADERS_ENABLE_TESTS=OFF
+          cmake --install "$src/build" --prefix "$prefix"
+          echo "CMAKE_PREFIX_PATH=$prefix" >> "$GITHUB_ENV"
+
       # The exe imports the VC++ runtime (ggml is C++) and vulkan-1.dll (ggml's
       # Vulkan backend links the loader). A PC without the redistributable or
       # without a Vulkan driver would refuse to start it, so both ship next to
@@ -100,6 +112,7 @@ jobs:
           prerelease: false
 
       - name: Upload installers
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: stenograf-${{ matrix.name }}
