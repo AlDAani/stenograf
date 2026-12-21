@@ -52,7 +52,8 @@ jobs:
           version: 1.4.309.0
           cache: true
 
-      # The SDK action ships no SPIRV-Headers, which ggml's Vulkan build needs.
+      # The SDK action ships no SPIRV-Headers, which ggml's Vulkan build needs,
+      # and the linker needs the SDK's Lib folder for vulkan-1.lib.
       - name: Install SPIRV-Headers (Windows)
         if: runner.os == 'Windows'
         shell: bash
@@ -63,6 +64,7 @@ jobs:
           cmake -S "$src" -B "$src/build" -DSPIRV_HEADERS_ENABLE_TESTS=OFF
           cmake --install "$src/build" --prefix "$prefix"
           echo "CMAKE_PREFIX_PATH=$prefix" >> "$GITHUB_ENV"
+          echo "RUSTFLAGS=-L native=$(cygpath -m "$VULKAN_SDK/Lib")" >> "$GITHUB_ENV"
 
       # The exe imports the VC++ runtime (ggml is C++) and vulkan-1.dll (ggml's
       # Vulkan backend links the loader). A PC without the redistributable or
