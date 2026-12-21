@@ -1,0 +1,41 @@
+import { en as plural } from "../../plural";
+
+const queue = {
+  title: "Queue",
+  files: (n: number, count: string) => `${count} ${plural(n, { one: "file", other: "files" })}`,
+  finished: (count: string) => `${count} done`,
+  failed: (_n: number, count: string) => `${count} failed`,
+  remaining: (eta: string) => `about ${eta} left`,
+  addFiles: "Add files",
+  addFolder: "Add folder",
+  start: "Start",
+  pause: "Pause",
+  clearFinished: "Clear finished",
+  pickFilesTitle: "Video or audio files",
+  pickFolderTitle: "Folder with video or audio",
+  nothingNew: "No new video or audio found",
+  dropTitle: "Drop video or audio here",
+  chooseFiles: "Choose files",
+  chooseFolder: "Choose folder",
+  status: {
+    queued: "Queued",
+    decoding: "Extracting audio",
+    transcribing: "Transcribing",
+    done: "Done",
+    failed: "Failed",
+    canceled: "Canceled",
+    skipped: "Skipped",
+  },
+  took: (duration: string) => `took ${duration}`,
+  left: (eta: string) => `${eta} left`,
+  underMinute: "< 1 min",
+  move: (title: string) => `Move “${title}”`,
+  moveHint: "Drag, or use ↑ ↓",
+  open: "Open transcript",
+  stop: "Stop",
+  retry: "Retry",
+  transcribeAgain: "Transcribe again",
+  remove: "Remove from queue",
+};
+
+export default queue;

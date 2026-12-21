@@ -1,0 +1,37 @@
+.models-card {
+  display: flex; align-items: flex-start; gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.models-card-active { border-color: color-mix(in srgb, var(--success) 35%, var(--border)); }
+.models-card-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.models-card-head { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+.models-card-name { font-size: 15px; }
+.models-card-desc { margin: 0; color: var(--text-2); max-width: 56ch; }
+.models-card-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.models-lang { font-weight: 550; }
+.models-lang-code { text-transform: uppercase; letter-spacing: 0.03em; font-size: 11px; }
+.models-size { display: inline-flex; align-items: center; gap: 5px; margin-left: var(--space-1); color: var(--text-2); font-size: 13px; }
+.models-size svg { color: var(--text-3); }
+
+.models-card-actions {
+  flex: none; display: flex; align-items: center; gap: var(--space-1);
+  min-height: 32px;
+}
+.models-delete { color: var(--text-3); }
+.models-delete:hover:not(:disabled) { color: var(--danger); }
+
+.models-confirm { display: flex; align-items: center; gap: var(--space-2); }
+.models-confirm-label { font-size: 13px; color: var(--text-2); white-space: nowrap; }
+.models-confirm .btn-danger { border-color: color-mix(in srgb, var(--danger) 40%, transparent); }
+.models-confirm .btn-danger:hover:not(:disabled) { background: var(--danger-soft); }
+
+.models-progress { display: flex; flex-direction: column; gap: 6px; margin-top: var(--space-2); max-width: 440px; width: 100%; }
+.models-progress-meta { display: flex; flex-wrap: wrap; gap: var(--space-3); font-size: 12px; color: var(--text-2); }
+
+.models-error { margin: var(--space-1) 0 0; color: var(--danger); font-size: 13px; }
+
+@media (max-width: 760px) {
+  .models-card { flex-direction: column; align-items: stretch; }
+  .models-card-actions { justify-content: flex-start; }
+}

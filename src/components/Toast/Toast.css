@@ -1,0 +1,31 @@
+.toasts {
+  position: fixed;
+  left: calc(var(--sidebar-w) + (100vw - var(--sidebar-w)) / 2);
+  bottom: var(--space-5);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: min(520px, calc(100vw - var(--sidebar-w) - 48px));
+  padding: 6px 6px 6px var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-2);
+  pointer-events: auto;
+  animation: fade-in 200ms var(--ease) both;
+}
+.toast-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
+.toast-success .toast-dot { background: var(--success); }
+.toast-danger .toast-dot { background: var(--danger); }
+.toast-text { flex: 1; min-width: 0; }
+/* base.css declares .btn-sm after .btn-icon, which puts side padding back on small icon buttons. */
+.toast .btn-icon { padding: 0; flex: none; }

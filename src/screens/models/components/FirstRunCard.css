@@ -1,0 +1,25 @@
+.models-hero {
+  display: flex; gap: var(--space-5);
+  padding: var(--space-6);
+  background:
+    radial-gradient(120% 140% at 0% 0%, var(--accent-soft), transparent 60%),
+    var(--bg-elevated);
+  border-color: color-mix(in srgb, var(--accent) 22%, var(--border));
+}
+.models-hero-icon {
+  flex: none; display: grid; place-items: center;
+  width: 52px; height: 52px; border-radius: var(--radius-l);
+  background: var(--accent); color: var(--accent-text);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.models-hero-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.models-hero-name { font-size: 18px; }
+.models-hero-desc { margin: 0; color: var(--text-2); font-size: 14px; max-width: 52ch; }
+.models-hero-actions { margin-top: var(--space-3); }
+.models-hero-btn { height: 38px; padding: 0 var(--space-4); font-size: 14px; }
+.models-hero-progress { display: flex; align-items: flex-end; gap: var(--space-3); margin-top: var(--space-3); min-height: 38px; }
+.models-hero-progress .models-progress { flex: 1; margin-top: 0; }
+
+@media (max-width: 760px) {
+  .models-hero { flex-direction: column; padding: var(--space-5); }
+}

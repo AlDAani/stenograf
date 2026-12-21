@@ -1,0 +1,47 @@
+import { en as plural } from "../../plural";
+
+const seconds = (n: number) => `${n} ${plural(n, { one: "second", other: "seconds" })}`;
+
+const transcript = {
+  back: "Back",
+  openFailed: "Couldn’t open the transcript",
+  toLibrary: "Back to library",
+  edited: "edited",
+  copy: "Copy text",
+  copied: "Copied",
+  copyFailed: "Couldn’t copy",
+  revealSource: { mac: "Show source in Finder", windows: "Show source in Explorer" },
+  reveal: { mac: "Show in Finder", windows: "Show in Explorer" },
+  noSpeech: "No speech recognized",
+  text: "Text",
+  find: "Find in text",
+  matchOf: (current: string, total: string) => `${current} of ${total}`,
+  previousMatch: "Previous match",
+  previousMatchHint: "Previous (Shift+Enter)",
+  nextMatch: "Next match",
+  nextMatchHint: "Next (Enter)",
+  jumpTo: (time: string) => `Jump to ${time}`,
+  edit: "Edit",
+  editHint: "Edit (F2)",
+  segmentText: "Segment text",
+  saving: "Saving",
+  export: "Export",
+  formats: "Formats",
+  save: "Save",
+  toFolder: "To folder…",
+  exportFolder: "Export folder",
+  cannotPlay: "Can’t play this file",
+  play: "Play",
+  pause: "Pause",
+  playHint: "Play (Space)",
+  pauseHint: "Pause (Space)",
+  skipBack: (n: number) => `Back ${seconds(n)}`,
+  skipForward: (n: number) => `Forward ${seconds(n)}`,
+  skipBackHint: (n: number) => `−${n} s (J)`,
+  skipForwardHint: (n: number) => `+${n} s (L)`,
+  position: "Position",
+  speed: "Speed",
+  rate: (rate: string) => `${rate}×`,
+};
+
+export default transcript;

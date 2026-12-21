@@ -1,0 +1,11 @@
+.settings-chips { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.settings-chip {
+  height: 26px; min-width: 48px; padding: 0 var(--space-2);
+  border: 1px solid var(--border-strong); border-radius: 999px;
+  background: transparent; color: var(--text-2);
+  font: inherit; font-size: 12px; font-weight: 600; letter-spacing: 0.03em;
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.settings-chip:hover { color: var(--text); background: var(--bg-sunken); }
+.settings-chip[aria-pressed="true"] { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+.settings-chip:focus-visible { outline: none; border-color: var(--accent); }

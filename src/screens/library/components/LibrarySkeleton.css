@@ -1,0 +1,20 @@
+.library-skeleton { display: flex; flex-direction: column; gap: 2px; }
+.library-skeleton-row {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  animation: library-pulse 1.4s var(--ease) infinite both;
+}
+.library-skeleton-icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-s);
+  background: var(--bg-sunken);
+}
+.library-skeleton-lines { flex: 1; display: flex; flex-direction: column; gap: 7px; padding-top: 2px; }
+.library-skeleton-lines > span { height: 10px; border-radius: 5px; background: var(--bg-sunken); }
+@keyframes library-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}

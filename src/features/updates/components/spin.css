@@ -1,0 +1,2 @@
+.updates-spin { animation: updates-spin 0.9s linear infinite; }
+@keyframes updates-spin { to { transform: rotate(360deg); } }

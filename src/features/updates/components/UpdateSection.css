@@ -1,0 +1,26 @@
+.updates-row { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: var(--space-3); min-width: 0; }
+.updates-status { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.updates-ok { color: var(--success); }
+.updates-error { color: var(--danger); }
+
+.updates-progress { display: flex; align-items: center; gap: var(--space-2); width: 200px; }
+.updates-progress .progress { flex: 1; }
+.updates-progress-text { min-width: 4ch; font-size: 12px; color: var(--text-2); text-align: right; }
+
+.updates-details { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.updates-versions {
+  display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-3); row-gap: 2px;
+  font-size: 13px;
+}
+.updates-notes-title { margin: var(--space-1) 0 0; font-size: 13px; font-weight: 600; }
+.updates-notes {
+  max-height: 180px; overflow: auto; scrollbar-width: thin;
+  padding: var(--space-2) var(--space-3); border-radius: var(--radius-m);
+  background: var(--bg-sunken); color: var(--text-2); font-size: 13px; line-height: 1.5;
+}
+.updates-notes > * { margin: 0; }
+.updates-notes > * + * { margin-top: var(--space-2); }
+.updates-notes h4 { color: var(--text); font-size: 13px; font-weight: 600; }
+.updates-notes ul { padding-left: 1.2em; }
+
+.updates-live { display: inline-flex; align-items: center; min-width: 0; }

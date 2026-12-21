@@ -1,0 +1,12 @@
+.queue-row.queue-row-skeleton { animation: none; box-shadow: none; }
+.queue-skel {
+  display: block;
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--bg-sunken), var(--border), var(--bg-sunken));
+  background-size: 200% 100%;
+  animation: queue-shimmer 1.4s linear infinite;
+}
+.queue-skel-title { width: 42%; margin: 4px 0 8px; }
+.queue-skel-meta { width: 26%; height: 10px; }
+@keyframes queue-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }

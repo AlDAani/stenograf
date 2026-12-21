@@ -1,0 +1,25 @@
+.settings-section { display: flex; flex-direction: column; gap: var(--space-2); }
+.settings-section-title {
+  padding: 0 var(--space-1); color: var(--text-2);
+  font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;
+}
+.settings-card { padding: 0 var(--space-4); }
+
+.settings-row {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  min-height: 52px; padding: var(--space-2) 0;
+}
+.settings-row + .settings-row { border-top: 1px solid var(--border); }
+.settings-row-stacked { flex-direction: column; align-items: stretch; padding: var(--space-3) 0; }
+.settings-row-label { flex: none; max-width: 45%; font-weight: 500; }
+label.settings-row-label { cursor: default; }
+.settings-row-control { min-width: 0; display: flex; justify-content: flex-end; align-items: center; }
+.settings-row-stacked .settings-row-control { justify-content: flex-start; }
+
+.settings-segmented button { transition: background var(--dur) var(--ease), color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+.settings-segmented button:hover:not([aria-pressed="true"]) { color: var(--text); }
+.settings-segmented button:focus-visible { outline: none; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--accent); }
+
+@media (max-width: 760px) {
+  .settings-row { flex-wrap: wrap; }
+}

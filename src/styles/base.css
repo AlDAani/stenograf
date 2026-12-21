@@ -1,0 +1,211 @@
+/* Стенограф design tokens and shared primitives. Every screen uses these
+   variables and classes; screen-specific styles live next to the screen. */
+
+:root {
+  color-scheme: light dark;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable", "Segoe UI", Inter, Roboto, system-ui, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --radius-l: 14px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --sidebar-w: clamp(200px, 14vw + 64px, 248px);
+  /* One horizontal gutter for every screen so titles line up when switching screens. */
+  --gutter: clamp(16px, 1.2vw + 10px, 40px);
+  --form-max: 880px;
+  --form-wide-max: 1240px;
+  --reading-max: 48em;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur: 160ms;
+
+  /* light */
+  --bg: #f6f6f8;
+  --bg-elevated: #ffffff;
+  --bg-sunken: #eeeef2;
+  --sidebar: rgba(236, 236, 241, 0.85);
+  --text: #1c1c21;
+  --text-2: #5b5b66;
+  --text-3: #8d8d99;
+  --border: rgba(20, 20, 40, 0.1);
+  --border-strong: rgba(20, 20, 40, 0.18);
+  --accent: #5b5bf0;
+  --accent-hover: #4c4ce0;
+  --accent-soft: rgba(91, 91, 240, 0.12);
+  --accent-text: #ffffff;
+  --success: #1f9d55;
+  --success-soft: rgba(31, 157, 85, 0.12);
+  --warning: #c27c0e;
+  --warning-soft: rgba(194, 124, 14, 0.14);
+  --danger: #d6384a;
+  --danger-soft: rgba(214, 56, 74, 0.12);
+  --highlight: rgba(255, 214, 10, 0.45);
+  --shadow-1: 0 1px 2px rgba(20, 20, 40, 0.06), 0 1px 1px rgba(20, 20, 40, 0.04);
+  --shadow-2: 0 8px 28px rgba(20, 20, 40, 0.12), 0 2px 6px rgba(20, 20, 40, 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17171b;
+    --bg-elevated: #202026;
+    --bg-sunken: #121215;
+    --sidebar: rgba(28, 28, 33, 0.85);
+    --text: #ececf1;
+    --text-2: #a7a7b3;
+    --text-3: #75757f;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --accent: #7b7bff;
+    --accent-hover: #8f8fff;
+    --accent-soft: rgba(123, 123, 255, 0.16);
+    --success: #3fc27a;
+    --success-soft: rgba(63, 194, 122, 0.14);
+    --warning: #e2a33a;
+    --warning-soft: rgba(226, 163, 58, 0.16);
+    --danger: #ff5d6c;
+    --danger-soft: rgba(255, 93, 108, 0.14);
+    --highlight: rgba(255, 214, 10, 0.3);
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-2: 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #17171b; --bg-elevated: #202026; --bg-sunken: #121215; --sidebar: rgba(28, 28, 33, 0.85);
+  --text: #ececf1; --text-2: #a7a7b3; --text-3: #75757f;
+  --border: rgba(255, 255, 255, 0.08); --border-strong: rgba(255, 255, 255, 0.16);
+  --accent: #7b7bff; --accent-hover: #8f8fff; --accent-soft: rgba(123, 123, 255, 0.16);
+  --success: #3fc27a; --success-soft: rgba(63, 194, 122, 0.14);
+  --warning: #e2a33a; --warning-soft: rgba(226, 163, 58, 0.16);
+  --danger: #ff5d6c; --danger-soft: rgba(255, 93, 108, 0.14);
+  --highlight: rgba(255, 214, 10, 0.3);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3); --shadow-2: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  cursor: default;
+}
+input, textarea, [contenteditable="true"], .selectable { user-select: text; cursor: auto; }
+h1, h2, h3 { margin: 0; font-weight: 650; letter-spacing: -0.01em; }
+h1 { font-size: 20px; }
+h2 { font-size: 16px; }
+h3 { font-size: 14px; }
+.muted { color: var(--text-2); }
+.faint { color: var(--text-3); }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.tabular { font-variant-numeric: tabular-nums; }
+::selection { background: var(--accent-soft); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  height: 32px; padding: 0 var(--space-3);
+  border: 1px solid var(--border-strong); border-radius: var(--radius-s);
+  background: var(--bg-elevated); color: var(--text);
+  font: inherit; font-weight: 550; white-space: nowrap;
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), transform 80ms var(--ease);
+}
+.btn:hover:not(:disabled) { background: var(--bg-sunken); }
+.btn:active:not(:disabled) { transform: scale(0.98); }
+.btn:disabled { opacity: 0.45; }
+.btn:focus-visible { outline: none; border-color: var(--accent); }
+.btn-primary { background: var(--accent); border-color: transparent; color: var(--accent-text); }
+.btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+.btn-quiet { border-color: transparent; background: transparent; }
+.btn-quiet:hover:not(:disabled) { background: var(--bg-sunken); }
+.btn-danger { color: var(--danger); }
+.btn-icon { width: 32px; padding: 0; }
+.btn-sm { height: 26px; padding: 0 var(--space-2); font-size: 13px; }
+.btn-sm.btn-icon { width: 26px; padding: 0; }
+
+/* Inputs */
+.input, .select, .textarea {
+  height: 32px; padding: 0 var(--space-3);
+  border: 1px solid var(--border-strong); border-radius: var(--radius-s);
+  background: var(--bg-elevated); color: var(--text); font: inherit;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.textarea { height: auto; padding: var(--space-2) var(--space-3); resize: vertical; }
+.input:focus, .select:focus, .textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.input::placeholder { color: var(--text-3); }
+
+/* Surfaces */
+.card {
+  background: var(--bg-elevated); border: 1px solid var(--border);
+  border-radius: var(--radius-l); box-shadow: var(--shadow-1);
+}
+.divider { height: 1px; background: var(--border); border: 0; margin: 0; }
+
+/* Badges */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 8px;
+  border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap;
+  background: var(--bg-sunken); color: var(--text-2);
+}
+.badge-accent { background: var(--accent-soft); color: var(--accent); }
+.badge-success { background: var(--success-soft); color: var(--success); }
+.badge-warning { background: var(--warning-soft); color: var(--warning); }
+.badge-danger { background: var(--danger-soft); color: var(--danger); }
+
+/* Progress */
+.progress { position: relative; height: 4px; border-radius: 999px; background: var(--bg-sunken); overflow: hidden; }
+.progress > span {
+  position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--accent);
+  transition: width 300ms var(--ease);
+}
+.progress.indeterminate > span { width: 30% !important; animation: progress-slide 1.2s var(--ease) infinite; }
+@keyframes progress-slide { from { left: -30%; } to { left: 100%; } }
+
+/* Toggle switch: <label class="switch"><input type="checkbox"/><span/></label> */
+.switch { position: relative; display: inline-block; width: 36px; height: 22px; flex: none; }
+.switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+.switch span {
+  position: absolute; inset: 0; border-radius: 999px; background: var(--border-strong);
+  transition: background var(--dur) var(--ease);
+}
+.switch span::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); transition: transform var(--dur) var(--ease);
+}
+.switch input:checked + span { background: var(--accent); }
+.switch input:checked + span::after { transform: translateX(14px); }
+.switch input:focus-visible + span { box-shadow: 0 0 0 3px var(--accent-soft); }
+
+/* Segmented control: <div class="segmented"><button aria-pressed="true">..</button>...</div> */
+.segmented { display: inline-flex; padding: 2px; border-radius: var(--radius-s); background: var(--bg-sunken); gap: 2px; }
+.segmented button {
+  height: 26px; padding: 0 var(--space-3); border: 0; border-radius: 5px; background: transparent;
+  color: var(--text-2); font: inherit; font-weight: 550;
+}
+.segmented button[aria-pressed="true"] { background: var(--bg-elevated); color: var(--text); box-shadow: var(--shadow-1); }
+.segmented button { transition: background var(--dur) var(--ease), color var(--dur) var(--ease); white-space: nowrap; }
+.segmented button:hover:not(:disabled):not([aria-pressed="true"]) { color: var(--text); background: color-mix(in srgb, var(--bg-elevated) 50%, transparent); }
+.segmented button:focus-visible { outline: none; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.segmented button:disabled { opacity: 0.45; }
+
+/* Empty states */
+.empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3); text-align: center; color: var(--text-2); padding: var(--space-6); }
+.empty svg { color: var(--text-3); }
+
+/* Scrollbars */
+.scroll { overflow: auto; scrollbar-width: thin; }
+
+/* Motion */
+@keyframes fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.fade-in { animation: fade-in 220ms var(--ease) both; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+mark { background: var(--highlight); color: inherit; border-radius: 3px; padding: 0 1px; }

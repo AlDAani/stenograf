@@ -1,0 +1,42 @@
+.transcript-findbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: var(--space-3) var(--gutter) var(--space-2);
+}
+.transcript-find {
+  position: relative;
+  width: clamp(240px, 32%, 380px);
+  max-width: 100%;
+  margin-right: var(--space-2);
+}
+.transcript-find-icon {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-3);
+  pointer-events: none;
+}
+.transcript-find-input {
+  width: 100%;
+  height: 30px;
+  padding-left: 28px;
+  padding-right: 30px;
+  font-size: 13px;
+}
+.transcript-find-input::-webkit-search-cancel-button { display: none; }
+.transcript-find-clear {
+  position: absolute;
+  right: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-3);
+}
+.transcript-find-count {
+  min-width: 64px;
+  color: var(--text-2);
+  font-size: 12px;
+}
+.transcript-find-count.is-none { color: var(--danger); }

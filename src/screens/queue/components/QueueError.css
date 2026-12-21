@@ -1,0 +1,2 @@
+.queue-error { flex: 1; }
+.queue-error p { margin: 0; color: var(--danger); }
