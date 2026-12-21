@@ -44,6 +44,11 @@ const transcript: Widen<typeof en> = {
   position: "Позиция",
   speed: "Скорость",
   rate: (rate) => `${rate}×`,
+  speakers: {
+    me: "Я",
+    them: "Собеседник",
+    numbered: (n) => `Собеседник ${n}`,
+  },
 };
 
 export default transcript;

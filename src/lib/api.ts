@@ -8,6 +8,7 @@ import type {
   ExportOptions,
   Job,
   ModelState,
+  RecordingSnapshot,
   SearchHit,
   Settings,
   Transcript,
@@ -74,11 +75,16 @@ export const api = {
   renderTranscript: (id: string, format: ExportFormat, options: ExportOptions) =>
     call<string>("render_transcript", { id, format, options }),
 
+  startRecording: () => call<RecordingSnapshot>("start_recording"),
+  stopRecording: () => call<RecordingSnapshot>("stop_recording"),
+  recordingState: () => call<RecordingSnapshot>("recording_state"),
+
   onJobUpdated: (h: (job: Job) => void) => on<Job>("job-updated", h),
   onQueueChanged: (h: (jobs: Job[]) => void) => on<Job[]>("queue-changed", h),
   onTranscriptReady: (h: (s: TranscriptSummary) => void) => on<TranscriptSummary>("transcript-ready", h),
   onQueueRunning: (h: (running: boolean) => void) => on<boolean>("queue-running", h),
   onModelDownload: (h: (p: DownloadProgress) => void) => on<DownloadProgress>("model-download", h),
+  onRecordingState: (h: (s: RecordingSnapshot) => void) => on<RecordingSnapshot>("recording-state", h),
 };
 
 /** Native helpers that have no backend command. All are no-ops/fallbacks in the browser mock. */

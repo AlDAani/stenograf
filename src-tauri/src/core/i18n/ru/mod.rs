@@ -9,6 +9,9 @@ pub static MESSAGES: Messages = Messages {
         date: "Дата",
         untitled: "Расшифровка",
         format_date,
+        speaker_me: "Я",
+        speaker_them: "Собеседник",
+        speaker_n,
     },
     errors: ErrorMessages {
         io: "Не удалось прочитать или записать файл",
@@ -32,4 +35,8 @@ pub static MESSAGES: Messages = Messages {
 
 fn format_date(year: i64, month: u32, day: u32) -> String {
     format!("{day:02}.{month:02}.{year:04}")
+}
+
+fn speaker_n(n: u32) -> String {
+    format!("Собеседник {n}")
 }

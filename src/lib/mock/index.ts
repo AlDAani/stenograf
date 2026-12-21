@@ -8,6 +8,7 @@ import { exportCommands } from "./handlers/export";
 import { libraryCommands } from "./handlers/library";
 import { modelCommands } from "./handlers/models";
 import { queueCommands } from "./handlers/queue";
+import { recordingCommands } from "./handlers/recording";
 import { startWorker } from "./handlers/worker";
 import { clone, delay, fail, type Args, type Command } from "./util";
 
@@ -21,6 +22,7 @@ const commands: Record<string, Command> = {
   ...queueCommands,
   ...libraryCommands,
   ...exportCommands,
+  ...recordingCommands,
 };
 
 startWorker();

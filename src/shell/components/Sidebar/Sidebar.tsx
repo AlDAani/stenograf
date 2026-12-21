@@ -1,3 +1,4 @@
+import { RecordingPanel } from "../../../features/recording";
 import type { Route } from "../../../lib/nav";
 import type { QueueState } from "./sections";
 import { SidebarBrand } from "./SidebarBrand";
@@ -24,6 +25,7 @@ export function Sidebar({ route, onNavigate, pendingCount, queueState, backend, 
       <SidebarBrand />
       <SidebarNav route={route} onNavigate={onNavigate} pendingCount={pendingCount} shortcutPrefix={shortcutPrefix} />
       <div className="sidebar-spacer" data-tauri-drag-region />
+      <RecordingPanel />
       <SidebarFooter
         queueState={queueState}
         backend={backend}

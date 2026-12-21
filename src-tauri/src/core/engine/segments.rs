@@ -25,7 +25,12 @@ impl Pending {
     fn finish(self, out: &mut Vec<Segment>) {
         let text = collapse_ws(&self.text);
         if !text.is_empty() {
-            out.push(Segment { start_ms: self.start, end_ms: self.end.max(self.start), text });
+            out.push(Segment {
+                speaker: None,
+                start_ms: self.start,
+                end_ms: self.end.max(self.start),
+                text,
+            });
         }
     }
 }
@@ -117,6 +122,7 @@ pub(super) fn split_long_segment(seg: Segment, max_ms: Ms) -> Vec<Segment> {
         if !piece.is_empty() && at(chars_done + len).saturating_sub(piece_start) > max_ms {
             let end = at(chars_done);
             out.push(Segment {
+                speaker: None,
                 start_ms: piece_start,
                 end_ms: end,
                 text: std::mem::take(&mut piece),
@@ -129,6 +135,6 @@ pub(super) fn split_long_segment(seg: Segment, max_ms: Ms) -> Vec<Segment> {
         piece.push_str(s);
         chars_done += len;
     }
-    out.push(Segment { start_ms: piece_start, end_ms: seg.end_ms, text: piece });
+    out.push(Segment { speaker: None, start_ms: piece_start, end_ms: seg.end_ms, text: piece });
     out
 }

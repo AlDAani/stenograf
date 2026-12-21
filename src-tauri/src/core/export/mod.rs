@@ -10,6 +10,7 @@ mod manifest;
 mod names;
 mod paragraphs;
 mod prepare;
+mod speakers;
 mod subtitles;
 #[cfg(test)]
 mod tests;
@@ -28,6 +29,7 @@ use super::types::{ExportFormat, Ms, Transcript};
 use files::{choose_target, remove_stale_temps, write_atomic};
 use manifest::{owner_key, sha256_hex, Manifest, ManifestEntry};
 use names::safe_stem;
+pub use speakers::speaker_label;
 
 #[derive(Debug, Clone, Copy, Default)]
 pub struct ExportOptions {

@@ -4,6 +4,7 @@ use super::dates::format_iso;
 use super::header::{metadata_line, title_line};
 use super::paragraphs::paragraphs;
 use super::prepare::prepare_segments;
+use super::speakers::speaker_label;
 use super::{format_clock, ExportOptions};
 use crate::core::error::{AppError, AppResult};
 use crate::core::types::Transcript;
@@ -50,6 +51,10 @@ pub(super) fn render(t: &Transcript, opts: &ExportOptions) -> AppResult<Vec<u8>>
             para = para.add_run(
                 Run::new().add_text(format!("[{}] ", format_clock(p.start_ms))).color(GREY),
             );
+        }
+        if let Some(speaker) = &p.speaker {
+            let label = format!("{}: ", speaker_label(speaker, opts.locale));
+            para = para.add_run(Run::new().add_text(label).bold());
         }
         doc = doc.add_paragraph(para.add_run(Run::new().add_text(p.text)));
     }

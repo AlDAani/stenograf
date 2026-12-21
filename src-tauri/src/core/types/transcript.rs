@@ -8,6 +8,9 @@ pub struct Segment {
     pub start_ms: Ms,
     pub end_ms: Ms,
     pub text: String,
+    /// "me", "them" or "them:N" for meeting recordings; None for plain media.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub speaker: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

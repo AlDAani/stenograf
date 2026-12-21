@@ -5,7 +5,9 @@ mod cli;
 mod en;
 mod ru;
 
-pub use cli::{CliArgMessages, CliMessages, CliStages, CliUnits, FileReport, RunSummary};
+pub use cli::{
+    CliArgMessages, CliMessages, CliStages, CliUnits, FileReport, MeetingReport, RunSummary,
+};
 
 use super::types::{ErrorCode, ErrorInfo, UiLanguage};
 
@@ -57,6 +59,9 @@ pub struct ExportMessages {
     pub date: &'static str,
     pub untitled: &'static str,
     pub format_date: fn(year: i64, month: u32, day: u32) -> String,
+    pub speaker_me: &'static str,
+    pub speaker_them: &'static str,
+    pub speaker_n: fn(n: u32) -> String,
 }
 
 pub struct ErrorMessages {

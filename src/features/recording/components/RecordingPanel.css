@@ -1,0 +1,71 @@
+.rec-start,
+.rec-panel {
+  margin: 0 var(--space-2) var(--space-2);
+  border-radius: var(--radius-s);
+}
+.rec-start {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  cursor: default;
+  transition: background var(--dur) var(--ease);
+}
+.rec-start:hover { background: var(--bg-sunken); }
+.rec-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-1);
+  font-size: 12px;
+}
+.rec-head { display: flex; align-items: center; gap: 8px; }
+.rec-title { font-weight: 600; color: var(--text); }
+.rec-time { margin-left: auto; font-family: var(--font-mono); color: var(--text-2); font-variant-numeric: tabular-nums; }
+.rec-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--danger);
+  flex: none;
+}
+.rec-panel .rec-dot { animation: rec-pulse 1.2s var(--ease) infinite; }
+@keyframes rec-pulse { 50% { opacity: 0.3; } }
+.rec-meter { display: grid; grid-template-columns: 70px 1fr; align-items: center; gap: 6px; }
+.rec-meter-label { color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rec-meter-track {
+  position: relative;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--bg-sunken);
+  overflow: hidden;
+}
+.rec-meter-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transition: transform 90ms linear;
+}
+.rec-meter-me { background: var(--accent); }
+.rec-meter-them { background: var(--success); }
+.rec-stop {
+  margin-top: 2px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: var(--danger);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+}
+.rec-error { border-color: var(--danger); }
+.rec-detail { color: var(--text-2); word-break: break-word; }
+.rec-link { align-self: flex-start; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; }

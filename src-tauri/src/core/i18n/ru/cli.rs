@@ -7,6 +7,7 @@ const USAGE: &str = "\
   stenograf-cli transcribe <файлы или папки...> [параметры]
   stenograf-cli models [--models-dir ПАПКА]
   stenograf-cli download <id модели> [--models-dir ПАПКА]
+  stenograf-cli meeting <папка с me.wav и them.wav> [параметры]
 
 Параметры transcribe:
   --model ID          модель (по умолчанию gigaam-v4)
@@ -16,6 +17,9 @@ const USAGE: &str = "\
   --no-timestamps     без меток времени в TXT и MD
   --remove-fillers    убрать слова-паразиты
   --models-dir ПАПКА  папка моделей (по умолчанию та же, что у приложения)
+
+Параметры meeting: --model, --out, --format, --no-timestamps, --models-dir и
+  --diarize-model ПУТЬ  модель разделения собеседников на стороне звонка
 
   --lang ru|en        язык сообщений программы
   -h, --help          эта справка
@@ -75,6 +79,13 @@ pub const MESSAGES: CliMessages = CliMessages {
         format!(
             "Готово: {}, с ошибками: {}. Аудио {}, распознавание {} ({}), всего {} ({}).",
             s.done, s.failed, s.audio, s.recognition, s.recognition_speed, s.total, s.total_speed
+        )
+    },
+    meeting_header: |model, dir| format!("Модель: {model}, встреча: {dir}"),
+    meeting_report: |r| {
+        format!(
+            "Аудио {}, распознано за {} ({}). Реплик: {}, собеседников в звонке: {}, убрано эха: {}.",
+            r.audio, r.recognition, r.speed, r.segments, r.speakers_on_call, r.echo_dropped
         )
     },
 };

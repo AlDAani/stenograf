@@ -42,6 +42,11 @@ const transcript = {
   position: "Position",
   speed: "Speed",
   rate: (rate: string) => `${rate}×`,
+  speakers: {
+    me: "Me",
+    them: "Other side",
+    numbered: (n: number) => `Speaker ${n}`,
+  },
 };
 
 export default transcript;

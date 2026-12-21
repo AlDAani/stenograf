@@ -9,7 +9,8 @@ import settings from "./settings";
 import shell from "./shell";
 import transcript from "./transcript";
 import updates from "./updates";
+import recording from "./recording";
 
-const ru: Widen<Dict> = { common, shell, errors, queue, library, transcript, models, settings, updates };
+const ru: Widen<Dict> = { common, shell, errors, queue, library, transcript, models, settings, updates, recording };
 
 export default ru;

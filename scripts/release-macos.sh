@@ -19,6 +19,7 @@ git diff --cached --quiet || git commit -m "Release $version"
 
 export TAURI_SIGNING_PRIVATE_KEY="$(cat "$key")"
 export TAURI_SIGNING_PRIVATE_KEY_PASSWORD="${TAURI_SIGNING_PRIVATE_KEY_PASSWORD:-}"
+src-tauri/native/capture-macos/build.sh
 npx tauri build --bundles app,dmg
 
 bundle="src-tauri/target/release/bundle"

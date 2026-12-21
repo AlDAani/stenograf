@@ -31,7 +31,8 @@ pub(super) fn chunk_segments(
     if text.is_empty() {
         return Vec::new();
     }
-    let whole = Segment { start_ms: offset_ms, end_ms: chunk_end_ms.max(offset_ms), text };
+    let whole =
+        Segment { speaker: None, start_ms: offset_ms, end_ms: chunk_end_ms.max(offset_ms), text };
     split_long_segment(whole, LONG_SEGMENT_MS)
 }
 
@@ -59,7 +60,7 @@ fn from_segments(result: &Transcript, offset_ms: Ms) -> Option<Vec<Segment>> {
             }
             let start = offset_ms + clamp_ms(s.t0_ms);
             let end = (offset_ms + clamp_ms(s.t1_ms)).max(start);
-            Some(Segment { start_ms: start, end_ms: end, text })
+            Some(Segment { speaker: None, start_ms: start, end_ms: end, text })
         })
         .flat_map(|s| split_long_segment(s, LONG_SEGMENT_MS))
         .collect();

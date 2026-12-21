@@ -85,10 +85,16 @@ fn rejected_candidate_does_not_hide_a_later_match() {
 #[test]
 fn segments_keep_timing() {
     let segs = vec![
-        Segment { start_ms: 0, end_ms: 1000, text: "это гит".into() },
-        Segment { start_ms: 1000, end_ms: 2500, text: "гитхаб".into() },
+        Segment { speaker: None, start_ms: 0, end_ms: 1000, text: "это гит".into() },
+        Segment { speaker: None, start_ms: 1000, end_ms: 2500, text: "гитхаб".into() },
     ];
     let out = apply_to_segments(&segs, &[rep("гит", "Git", true, false)]);
-    assert_eq!(out[0], Segment { start_ms: 0, end_ms: 1000, text: "это Git".into() });
-    assert_eq!(out[1], Segment { start_ms: 1000, end_ms: 2500, text: "гитхаб".into() });
+    assert_eq!(
+        out[0],
+        Segment { speaker: None, start_ms: 0, end_ms: 1000, text: "это Git".into() }
+    );
+    assert_eq!(
+        out[1],
+        Segment { speaker: None, start_ms: 1000, end_ms: 2500, text: "гитхаб".into() }
+    );
 }

@@ -50,6 +50,7 @@ fn split_sentences_keeps_closers_and_numbers() {
 #[test]
 fn long_whisper_segment_splits_at_sentences() {
     let seg = Segment {
+        speaker: None,
         start_ms: 1000,
         end_ms: 41000,
         text: "Первое предложение тут. Второе предложение тут. Третье тоже здесь. \
@@ -71,10 +72,14 @@ fn long_whisper_segment_splits_at_sentences() {
 #[test]
 fn long_segment_without_sentences_stays_whole() {
     let seg = Segment {
-        start_ms: 0, end_ms: 30000, text: "одна длинная фраза без точки".into()
+        speaker: None,
+        start_ms: 0,
+        end_ms: 30000,
+        text: "одна длинная фраза без точки".into(),
     };
     assert_eq!(split_long_segment(seg.clone(), 20_000), vec![seg]);
-    let short = Segment { start_ms: 0, end_ms: 5000, text: "Раз. Два.".into() };
+    let short =
+        Segment { speaker: None, start_ms: 0, end_ms: 5000, text: "Раз. Два.".into() };
     assert_eq!(split_long_segment(short.clone(), 20_000), vec![short]);
 }
 
@@ -125,7 +130,12 @@ fn chunk_without_timing_becomes_one_segment() {
         ..Default::default()
     };
     let s = chunk_segments(&t, 5000, 9000, false);
-    assert_eq!(s, vec![Segment { start_ms: 5000, end_ms: 9000, text: "просто текст".into() }]);
+    assert_eq!(
+        s,
+        vec![Segment {
+            speaker: None, start_ms: 5000, end_ms: 9000, text: "просто текст".into()
+        }]
+    );
 }
 
 #[test]
@@ -150,7 +160,10 @@ fn chunk_with_segments_offsets_times() {
         ..Default::default()
     };
     let s = chunk_segments(&t, 120_000, 240_000, false);
-    assert_eq!(s, vec![Segment { start_ms: 120_000, end_ms: 121_000, text: "a".into() }]);
+    assert_eq!(
+        s,
+        vec![Segment { speaker: None, start_ms: 120_000, end_ms: 121_000, text: "a".into() }]
+    );
 }
 
 #[test]
@@ -172,7 +185,7 @@ fn auto_language_gets_one_detection_per_whisper_window() {
 
 #[test]
 fn transcript_language_is_the_one_most_text_was_heard_in() {
-    let seg = |text: &str| Segment { start_ms: 0, end_ms: 1, text: text.into() };
+    let seg = |text: &str| Segment { speaker: None, start_ms: 0, end_ms: 1, text: text.into() };
     let mut tally = LanguageTally::default();
     tally.add(Some("en"), &[seg("Hello there")]);
     tally.add(None, &[seg("ignored text without a language")]);

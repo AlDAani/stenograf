@@ -6,6 +6,8 @@ export interface Segment {
   startMs: Ms;
   endMs: Ms;
   text: string;
+  /** "me", "them" or "them:N" in meeting recordings. */
+  speaker?: string;
 }
 
 export interface Transcript {
@@ -156,4 +158,16 @@ export interface AppInfo {
 export interface ExportOptions {
   timestampsInText: boolean;
   removeFillers: boolean;
+}
+
+export type RecordingStatus = "idle" | "recording" | "processing" | "error";
+
+export interface RecordingSnapshot {
+  status: RecordingStatus;
+  /** Unix milliseconds. */
+  startedAt: number | null;
+  me: number;
+  them: number;
+  progress: number;
+  error: ErrorInfo | null;
 }

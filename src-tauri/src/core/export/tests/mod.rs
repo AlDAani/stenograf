@@ -3,6 +3,7 @@ mod docx;
 mod files;
 mod json;
 mod paragraphs;
+mod speakers;
 mod subtitles;
 mod text;
 
@@ -22,7 +23,7 @@ pub(super) const ALL: [ExportFormat; 6] = [
 ];
 
 pub(super) fn seg(start_ms: Ms, end_ms: Ms, text: &str) -> Segment {
-    Segment { start_ms, end_ms, text: text.into() }
+    Segment { start_ms, end_ms, text: text.into(), speaker: None }
 }
 
 pub(super) fn transcript(segments: Vec<Segment>) -> Transcript {

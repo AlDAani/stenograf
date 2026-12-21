@@ -7,6 +7,7 @@ Usage:
   stenograf-cli transcribe <files or folders...> [options]
   stenograf-cli models [--models-dir DIR]
   stenograf-cli download <model id> [--models-dir DIR]
+  stenograf-cli meeting <folder with me.wav and them.wav> [options]
 
 Transcribe options:
   --model ID          model (default: gigaam-v4)
@@ -16,6 +17,9 @@ Transcribe options:
   --no-timestamps     no timestamps in TXT and MD
   --remove-fillers    remove filler words
   --models-dir DIR    models folder (default: the app's own)
+
+Meeting options: --model, --out, --format, --no-timestamps, --models-dir and
+  --diarize-model PATH  speaker separation model for the call side
 
   --lang ru|en        language of this tool's messages
   -h, --help          this help
@@ -77,6 +81,13 @@ pub const MESSAGES: CliMessages = CliMessages {
         format!(
             "Done: {}, failed: {}. Audio {}, recognition {} ({}), total {} ({}).",
             s.done, s.failed, s.audio, s.recognition, s.recognition_speed, s.total, s.total_speed
+        )
+    },
+    meeting_header: |model, dir| format!("Model: {model}, meeting: {dir}"),
+    meeting_report: |r| {
+        format!(
+            "{} of audio, recognized in {} ({}). Lines: {}, speakers on the call: {}, echo lines dropped: {}.",
+            r.audio, r.recognition, r.speed, r.segments, r.speakers_on_call, r.echo_dropped
         )
     },
 };

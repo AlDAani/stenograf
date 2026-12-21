@@ -1,6 +1,7 @@
 use super::header::{metadata_line, title_line};
 use super::paragraphs::paragraphs;
 use super::prepare::prepare_segments;
+use super::speakers::speaker_label;
 use super::{format_clock, ExportOptions};
 use crate::core::types::Transcript;
 
@@ -11,6 +12,9 @@ pub(super) fn render_txt(t: &Transcript, opts: &ExportOptions) -> String {
         out.push('\n');
         if opts.timestamps_in_text {
             out.push_str(&format!("[{}] ", format_clock(p.start_ms)));
+        }
+        if let Some(speaker) = &p.speaker {
+            out.push_str(&format!("{}: ", speaker_label(speaker, opts.locale)));
         }
         out.push_str(&p.text);
         out.push('\n');
@@ -26,7 +30,11 @@ pub(super) fn render_md(t: &Transcript, opts: &ExportOptions) -> String {
     );
     for p in paragraphs(&prepare_segments(t, opts)) {
         out.push('\n');
-        let text = md_escape_inline(&p.text);
+        let mut text = md_escape_inline(&p.text);
+        if let Some(speaker) = &p.speaker {
+            text =
+                format!("**{}:** {text}", md_escape_inline(&speaker_label(speaker, opts.locale)));
+        }
         if opts.timestamps_in_text {
             out.push_str(&format!("**[{}]** {text}", format_clock(p.start_ms)));
         } else {

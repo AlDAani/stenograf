@@ -6,6 +6,7 @@ mod args;
 mod commands;
 mod exports;
 mod inputs;
+mod meeting;
 mod output;
 mod progress;
 mod transcribe;
@@ -48,6 +49,7 @@ fn main() -> ExitCode {
         Command::Models { models_dir } => commands::models(models_dir, locale),
         Command::Download { id, models_dir } => commands::download(&id, models_dir, locale),
         Command::Transcribe(args) => transcribe::run(args, locale),
+        Command::Meeting(args) => meeting::run(args, locale),
     };
     result.unwrap_or_else(|failure| {
         let (text, hint) = match failure {

@@ -1,0 +1,15 @@
+.speaker-chip {
+  display: inline-block;
+  margin-bottom: 2px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  user-select: none;
+}
+.speaker-me { color: var(--accent); background: var(--accent-soft); }
+.speaker-them, .speaker-n0 { color: var(--success); background: var(--success-soft); }
+.speaker-n1 { color: var(--warning); background: var(--warning-soft); }
+.speaker-n2 { color: #c2410c; background: rgba(234, 88, 12, 0.12); }
+.speaker-n3 { color: #7c3aed; background: rgba(124, 58, 237, 0.12); }

@@ -5,6 +5,7 @@ mod cues;
 mod wrap;
 
 use super::prepare::prepare_segments;
+use super::speakers::labeled_segments;
 use super::ExportOptions;
 use crate::core::types::{Ms, Transcript};
 
@@ -27,7 +28,9 @@ struct Cue {
 
 pub(super) fn render_srt(t: &Transcript, opts: &ExportOptions) -> String {
     let mut out = String::new();
-    for (i, c) in build_cues(&prepare_segments(t, opts)).iter().enumerate() {
+    for (i, c) in
+        build_cues(&labeled_segments(prepare_segments(t, opts), opts.locale)).iter().enumerate()
+    {
         if i > 0 {
             out.push('\n');
         }
@@ -48,7 +51,7 @@ pub(super) fn render_srt(t: &Transcript, opts: &ExportOptions) -> String {
 
 pub(super) fn render_vtt(t: &Transcript, opts: &ExportOptions) -> String {
     let mut out = String::from("WEBVTT\n");
-    for c in build_cues(&prepare_segments(t, opts)) {
+    for c in build_cues(&labeled_segments(prepare_segments(t, opts), opts.locale)) {
         out.push_str(&format!(
             "\n{} --> {}\n",
             format_cue_time(c.start_ms, '.'),

@@ -4,6 +4,7 @@ mod activity;
 mod commands;
 mod downloads;
 mod events;
+mod recording;
 mod startup;
 mod state;
 
@@ -60,6 +61,9 @@ pub fn run() {
             commands::search,
             commands::export_transcript,
             commands::render_transcript,
+            recording::start_recording,
+            recording::stop_recording,
+            recording::recording_state,
         ])
         .run(tauri::generate_context!());
 

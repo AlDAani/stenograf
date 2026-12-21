@@ -35,7 +35,12 @@ pub(super) fn prepare_segments(t: &Transcript, opts: &ExportOptions) -> Vec<Segm
         };
         starts_clause = ends_sentence(&line);
         if !text.is_empty() {
-            out.push(Segment { start_ms: s.start_ms, end_ms: s.end_ms, text });
+            out.push(Segment {
+                speaker: s.speaker.clone(),
+                start_ms: s.start_ms,
+                end_ms: s.end_ms,
+                text,
+            });
         }
     }
     out

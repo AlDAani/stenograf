@@ -14,6 +14,18 @@ pub enum Command {
     Models { models_dir: Option<PathBuf> },
     Download { id: String, models_dir: Option<PathBuf> },
     Transcribe(TranscribeArgs),
+    Meeting(MeetingArgs),
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct MeetingArgs {
+    pub dir: PathBuf,
+    pub model: String,
+    pub diarize_model: Option<PathBuf>,
+    pub out: Option<PathBuf>,
+    pub formats: Vec<ExportFormat>,
+    pub timestamps: bool,
+    pub models_dir: Option<PathBuf>,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -230,6 +242,7 @@ pub fn parse(args: Vec<OsString>) -> Result<Command, ArgError> {
             Ok(Command::Download { id, models_dir: p.path("models-dir") })
         }
         "transcribe" => parse_transcribe(rest),
+        "meeting" => parse_meeting(rest),
         "" => Err(ArgError::UnknownCommand("?".into())),
         other => Err(ArgError::UnknownCommand(other.into())),
     }
@@ -256,6 +269,34 @@ fn parse_transcribe(rest: Vec<OsString>) -> Result<Command, ArgError> {
         language: p.text_or("language", "auto")?,
         timestamps: !p.flags.contains("no-timestamps"),
         remove_fillers: p.flags.contains("remove-fillers"),
+        models_dir: p.path("models-dir"),
+    }))
+}
+
+fn parse_meeting(rest: Vec<OsString>) -> Result<Command, ArgError> {
+    let p = split_args(
+        rest,
+        &["model", "out", "format", "diarize-model", "models-dir"],
+        &["no-timestamps"],
+    )?;
+    let dir = match p.positional.as_slice() {
+        [dir] => PathBuf::from(dir),
+        [] => return Err(ArgError::NoInputs),
+        [_, extra, ..] => {
+            return Err(ArgError::ExtraArgument(extra.to_string_lossy().into_owned()))
+        }
+    };
+    let formats = match p.text("format")? {
+        Some(list) => parse_formats(&list)?,
+        None => vec![ExportFormat::Txt],
+    };
+    Ok(Command::Meeting(MeetingArgs {
+        dir,
+        model: p.text_or("model", DEFAULT_MODEL)?,
+        diarize_model: p.path("diarize-model"),
+        out: p.path("out"),
+        formats,
+        timestamps: !p.flags.contains("no-timestamps"),
         models_dir: p.path("models-dir"),
     }))
 }

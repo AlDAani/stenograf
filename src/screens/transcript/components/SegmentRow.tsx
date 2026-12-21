@@ -6,6 +6,7 @@ import type { EditState } from "../hooks/useSegmentEditing";
 import type { Range } from "../utils/textMatch";
 import { Highlighted } from "./Highlighted";
 import { SegmentEditor } from "./SegmentEditor";
+import { SpeakerChip } from "./SpeakerChip";
 
 export interface RowHandlers {
   onSeek: (index: number) => void;
@@ -17,6 +18,8 @@ export interface RowHandlers {
 
 interface Props extends RowHandlers {
   segment: Segment;
+  /** Set only where the speaker changes. */
+  speaker?: string;
   index: number;
   active: boolean;
   focusable: boolean;
@@ -28,6 +31,7 @@ interface Props extends RowHandlers {
 
 export const SegmentRow = memo(function SegmentRow({
   segment,
+  speaker,
   index,
   active,
   focusable,
@@ -72,6 +76,12 @@ export const SegmentRow = memo(function SegmentRow({
       ) : (
         <>
           <div className="transcript-text selectable" onDoubleClick={() => onStartEdit(index)}>
+            {speaker && (
+              <>
+                <SpeakerChip speaker={speaker} />
+                <br />
+              </>
+            )}
             <Highlighted text={segment.text} ranges={ranges} current={currentRange} />
           </div>
           {/* Out of the tab order: F2 on the timecode edits too. */}

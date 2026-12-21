@@ -25,6 +25,8 @@ pub struct CliMessages {
     pub file_report: fn(&FileReport<'_>) -> String,
     pub renamed: &'static str,
     pub summary: fn(&RunSummary<'_>) -> String,
+    pub meeting_header: fn(&str, &str) -> String,
+    pub meeting_report: fn(&MeetingReport<'_>) -> String,
 }
 
 pub struct CliArgMessages {
@@ -70,4 +72,13 @@ pub struct RunSummary<'a> {
     pub recognition_speed: &'a str,
     pub total: &'a str,
     pub total_speed: &'a str,
+}
+
+pub struct MeetingReport<'a> {
+    pub audio: &'a str,
+    pub recognition: &'a str,
+    pub speed: &'a str,
+    pub segments: usize,
+    pub speakers_on_call: usize,
+    pub echo_dropped: usize,
 }

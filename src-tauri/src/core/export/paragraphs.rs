@@ -14,6 +14,7 @@ const PARAGRAPH_MAX_MS: Ms = 90_000;
 pub(super) struct Paragraph {
     pub start_ms: Ms,
     pub text: String,
+    pub speaker: Option<String>,
 }
 
 /// "…важно." or "…так?»" ends a sentence.
@@ -27,6 +28,9 @@ pub(super) fn paragraphs(segments: &[Segment]) -> Vec<Paragraph> {
     let mut last_end: Ms = 0;
     for s in segments {
         let continues = out.last().is_some_and(|p| {
+            if p.speaker != s.speaker {
+                return false;
+            }
             let pause = s.start_ms.saturating_sub(last_end);
             let span = s.start_ms.saturating_sub(p.start_ms);
             let finished = ends_sentence(&p.text);
@@ -41,7 +45,11 @@ pub(super) fn paragraphs(segments: &[Segment]) -> Vec<Paragraph> {
                 p.text.push(' ');
                 p.text.push_str(&s.text);
             }
-            _ => out.push(Paragraph { start_ms: s.start_ms, text: s.text.clone() }),
+            _ => out.push(Paragraph {
+                start_ms: s.start_ms,
+                text: s.text.clone(),
+                speaker: s.speaker.clone(),
+            }),
         }
         last_end = last_end.max(s.end_ms);
     }

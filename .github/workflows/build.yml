@@ -92,6 +92,10 @@ jobs:
           (Resolve-Path $dest).Path | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
           '{"bundle":{"resources":{"windows-runtime/*.dll":"./"}}}' | Set-Content -Encoding utf8NoBOM "src-tauri\windows-runtime.conf.json"
 
+      - name: Build capture helper
+        if: runner.os == 'macOS'
+        run: src-tauri/native/capture-macos/build.sh
+
       - run: npm ci
 
       - name: Test core

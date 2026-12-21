@@ -82,6 +82,7 @@ export function SegmentList(props: Props) {
         <SegmentRow
           key={i}
           segment={s}
+          speaker={s.speaker && s.speaker !== segments[i - 1]?.speaker ? s.speaker : undefined}
           index={i}
           active={i === activeIndex}
           focusable={i === focusIndex}

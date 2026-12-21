@@ -9,6 +9,9 @@ pub static MESSAGES: Messages = Messages {
         date: "Date",
         untitled: "Transcript",
         format_date,
+        speaker_me: "Me",
+        speaker_them: "Other side",
+        speaker_n,
     },
     errors: ErrorMessages {
         io: "Cannot read or write the file",
@@ -34,4 +37,8 @@ fn format_date(year: i64, month: u32, day: u32) -> String {
     const MONTHS: [&str; 12] =
         ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     format!("{day} {} {year}", MONTHS[(month.clamp(1, 12) - 1) as usize])
+}
+
+fn speaker_n(n: u32) -> String {
+    format!("Speaker {n}")
 }

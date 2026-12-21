@@ -21,6 +21,7 @@ pub fn apply_to_segments(segments: &[Segment], replacements: &[Replacement]) -> 
     segments
         .iter()
         .map(|s| Segment {
+            speaker: None,
             start_ms: s.start_ms,
             end_ms: s.end_ms,
             text: apply_all(&s.text, &compiled),

@@ -10,7 +10,7 @@ use super::Library;
 use crate::core::types::{Ms, Segment, Transcript};
 
 fn seg(start_ms: Ms, text: &str) -> Segment {
-    Segment { start_ms, end_ms: start_ms + 1000, text: text.into() }
+    Segment { start_ms, end_ms: start_ms + 1000, text: text.into(), speaker: None }
 }
 
 fn transcript(id: &str, title: &str, created_at: u64, texts: &[&str]) -> Transcript {

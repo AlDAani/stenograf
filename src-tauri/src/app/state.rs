@@ -15,6 +15,7 @@ use crate::core::settings;
 use crate::core::types::{DownloadProgress, Settings};
 
 use super::events::TauriEvents;
+use super::recording::Recorder;
 
 pub struct ActiveDownload {
     pub cancel: CancelFlag,
@@ -32,6 +33,7 @@ pub struct Inner {
     pub models: Arc<ModelStore>,
     pub queue: Queue,
     pub downloads: Mutex<HashMap<String, ActiveDownload>>,
+    pub recorder: Recorder,
 }
 
 #[derive(Clone)]
@@ -70,5 +72,6 @@ pub fn init_state(app: &AppHandle) -> AppResult<AppState> {
         models,
         queue,
         downloads: Mutex::new(HashMap::new()),
+        recorder: Recorder::default(),
     })))
 }

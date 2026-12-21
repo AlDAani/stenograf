@@ -178,7 +178,7 @@ fn transcript(source: &str, text: &str) -> Transcript {
         language: "ru".into(),
         created_at: 0,
         processing_seconds: 1.0,
-        segments: vec![Segment { start_ms: 0, end_ms: 2_000, text: text.into() }],
+        segments: vec![Segment { speaker: None, start_ms: 0, end_ms: 2_000, text: text.into() }],
         edited: false,
         source_size: 0,
         source_mtime: 0,
@@ -263,4 +263,33 @@ fn progress_line_pads_instead_of_escape_sequences() {
 fn speed() {
     assert_eq!(speed_factor(60_000, 2.0), "×30.0");
     assert_eq!(speed_factor(60_000, 0.0), "×—");
+}
+
+#[test]
+fn meeting_takes_one_folder_and_its_options() {
+    let Ok(Command::Meeting(a)) =
+        parse(os(&["meeting", "call", "--diarize-model", "s.gguf", "--format", "txt,srt"]))
+    else {
+        panic!("not a meeting");
+    };
+    assert_eq!(a.dir, std::path::PathBuf::from("call"));
+    assert_eq!(a.diarize_model, Some("s.gguf".into()));
+    assert_eq!(a.formats, vec![ExportFormat::Txt, ExportFormat::Srt]);
+    assert_eq!(parse(os(&["meeting"])), Err(ArgError::NoInputs));
+    assert_eq!(parse(os(&["meeting", "a", "b"])), Err(ArgError::ExtraArgument("b".into())));
+}
+
+#[test]
+fn meeting_lines_join_one_speakers_turn() {
+    let s = |start, speaker: &str, text: &str| Segment {
+        start_ms: start,
+        end_ms: start + 1_000,
+        text: text.into(),
+        speaker: Some(speaker.into()),
+    };
+    let lines = crate::meeting::transcript_lines(
+        &[s(0, "me", "Привет."), s(1_000, "me", "Как дела?"), s(3_000, "them", "Хорошо.")],
+        Locale::En,
+    );
+    assert_eq!(lines, vec!["[00:00] Me: Привет. Как дела?", "[00:03] Other side: Хорошо."]);
 }

@@ -155,7 +155,10 @@ impl JobBackend for FakeBackend {
         on_progress(EngineProgress { fraction: 1.0, new_text: "привет мир".into() });
         Ok(EngineOutput {
             segments: vec![Segment {
-                start_ms: 0, end_ms: 1000, text: "привет мир".into()
+                speaker: None,
+                start_ms: 0,
+                end_ms: 1000,
+                text: "привет мир".into(),
             }],
             language: "ru".into(),
             processing_seconds: 0.01,
