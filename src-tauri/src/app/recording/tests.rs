@@ -1,4 +1,4 @@
-use super::helper::{read_lines, spawn, HelperLine};
+use super::helper::HelperLine;
 
 #[test]
 fn parses_helper_lines() {
@@ -12,8 +12,10 @@ fn parses_helper_lines() {
     assert_eq!(parsed[2], HelperLine::Stopped { duration_ms: 1200 });
 }
 
+#[cfg(unix)]
 #[test]
 fn drives_a_fake_helper() {
+    use super::helper::{read_lines, spawn};
     use std::io::Write;
     use std::os::unix::fs::PermissionsExt;
 
