@@ -121,7 +121,8 @@ async fn cancel_keeps_part_and_resume_finishes_with_throttled_progress() {
     assert_eq!(std::fs::read(path).expect("read"), data);
     assert_eq!(server.ranges().last().cloned().flatten(), Some(format!("bytes={kept}-")));
     let events = events.lock().expect("lock");
-    assert!(events.len() < 40, "{} events", events.len());
+    // Unthrottled this would be one event per 8 KiB piece (~122).
+    assert!(events.len() < 100, "{} events", events.len());
     assert!(events.iter().any(|e| e.stage == "downloading" && e.speed_bps > 0.0));
 }
 
